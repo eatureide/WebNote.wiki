@@ -1,1 +1,1 @@
-Welcome to the WebNote wiki!
+这里记录平时学习的东西
