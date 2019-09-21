@@ -55,6 +55,8 @@ c.getValue()
 ```
 以上继承实现的核心就是将父类的原型赋值给了子类，并且将构造函数设置为子类，这样既解决了无用的父类属性问题，还能正确的找到子类的构造函数。
 
+## class继承
+```js
 class parent {
   constructor(value) {
     this.val = value
@@ -72,5 +74,6 @@ class child extends parent {
 
 const c = new child(1)
 c.getValue()
+```
 
 class 实现继承的核心在于使用 extends 表明继承自哪个父类，并且在子类构造函数中必须调用 super，因为这段代码可以看成 Parent.call(this, value)。另外，extends的原理就是寄生组合继承
