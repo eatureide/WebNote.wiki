@@ -22,7 +22,8 @@ const onWatch = (obj) => {
 set和get定义了该对象属性被访问或者被改变时的行为，通过proxy重定义这两个方法可以做到数据响应
 * target表示需要取值的目标对象
 * property表示需要获取的值的键值
-* receiver调用时的this值
+* receiver表示调用时的this值
+* value表示将要赋的值
 
 vue之所以要用proxt取代defineProperty主要有几个原因：
 * 不能监听数组的变化
