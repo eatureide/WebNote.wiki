@@ -33,3 +33,5 @@ console.log(a) //f a() {}
 function a(){}
 var a = 1
 ```
+
+* 总结下：使用var声明的变量会被提升到作用域的顶部
