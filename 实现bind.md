@@ -8,7 +8,7 @@ Function.prototype.myBind = function (context) {
 }
 
 function test() {
-  console.log(this) // {a:1}
+  console.log(this) // { a: 1 }
   console.log(arguments) // 1,2,3
 }
 
