@@ -6,6 +6,15 @@ Function.prototype.myBind = function (context) {
     return that.apply(context, arg.concat(...arguments))
   }
 }
+
+function test() {
+  console.log(this) // {a:1}
+  console.log(arguments) // 1,2,3
+}
+
+const p = test.myBind({
+  a: 1
+})(1, 2, 3)
 ```
 
 * bind与call、apply不同，bind是返回一个函数的
