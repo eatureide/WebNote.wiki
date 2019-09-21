@@ -52,3 +52,15 @@ test()
 
 * 全局作用下使用let和const声明变量，变量并不会挂载到window上（scope中的script内），这就和var声明有了区别
 * 在test函数中寻找a，会优先从函数里寻找，由于let是没有变量提升的，所以会报错。
+
+那么，为什么有变量提升这个特性呢？其实提升存在的根本原因是为了解决函数互相调用的情况
+```js
+function test1() {
+    test2()
+}
+function test2() {
+    test1()
+}
+test1()
+```
+假如不存在提升这个情况，那么就实现不了上述的代码，因为不可能存在 test1 在 test2 前面然后 test2 又在 test1 前面。
