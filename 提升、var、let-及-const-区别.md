@@ -12,7 +12,6 @@ console.log(a) // undefined
 a = 1
 ```
 
-再看一个例子
 ```js
 var a = 10
 var a
@@ -28,6 +27,7 @@ console.log(a)
 ```
 
 需要注意的是，函数也有提升的特性，且优于变量提升
+
 ```js
 console.log(a) //f a() {}
 function a(){}
@@ -35,3 +35,20 @@ var a = 1
 ```
 
 总结下：使用var声明的变量会被提升到作用域的顶部
+
+```js
+var a = 1
+let b = 1
+const c = 1
+console.log(window.b) // undefined
+console.log(window. c) // undefined
+
+function test(){
+  console.log(a)
+  let a
+}
+test()
+```
+
+* 全局作用下使用let和const声明变量，变量并不会挂载到window上（scope中的script内），这就和var声明有了区别
+* 在test函数中寻找a，会优先从函数里寻找，由于let是没有变量提升的，所以会报错。
