@@ -28,3 +28,26 @@ str instanceof string // false
 var str1 = new String('hello world')
 str1 instanceof string
 ```
+
+## 对象类型转原始类型
+对象在转换类型的时候，会调用内置的[toPrimitive]函数，对于该函数来说，算法逻辑一般来说如下：
+* 如果已经是原始类型了，就不需要转换了
+* 如果需要转字符类型就调用x.toString(),转换为基础类型的话就返回转换的值，不是字符类型的话就先调用valueOf(), 如果转换为基础类型，就返回转换的值
+* 如果没有返回原始类型，就会报错
+
+当然也可以重写Symbol.toPrimitive，该方法在原始类型时调用优先级最高
+
+```js
+let a = {
+  valueOf() {
+    return 0
+  },
+  toString() {
+    return '1'
+  },
+  [Symbol.toPrimitive]() {
+    return 2
+  }
+}
+1 + a // => 3
+```
